@@ -91,17 +91,7 @@ export function Projects() {
           className="gate"
           aria-label={'Enter portal to ' + projects[next].name}
           onClick={() => move(1)}
-        >
-          {projects.map((project, i) => (
-            <img
-              key={project.slug}
-              src={'/projects/portal/' + project.slug + '.jpg'}
-              alt={project.name + ' website'}
-              aria-hidden={i !== active}
-              draggable={false}
-            />
-          ))}
-        </button>
+        />
         <div className="portal-nav">
           <div className="flex">
             {projects.map((p, i) => (

@@ -82,8 +82,6 @@
   text-decoration: underline;
 }
 .gate {
-  display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   position: absolute;
   z-index: 2;
   top: 46%;
@@ -92,25 +90,24 @@
   width: 27%;
   height: 63%;
   border-radius: 50% 50% 0 0 / 39% 39% 0 0;
-  padding: 1.45cqw 1.45cqw 0;
-  background: linear-gradient(115deg, #152127, #9eb6ad 20%, #293d40 36%, #0c171a 60%, #577475);
-  box-shadow:
-    inset 0 2px 3px #fff9,
-    0 14px 22px #0009;
+  background: transparent;
+  box-shadow: 0 14px 22px #0009;
   transition: scale 0.35s;
   transform-origin: 0 0;
 }
-.gate img {
-  grid-area: 1/1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.gate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   border-radius: inherit;
-  opacity: 0;
-  transition: opacity 0.65s;
-}
-.gate img[aria-hidden='false'] {
-  opacity: 1;
+  padding: max(10px, 1.45cqw) max(10px, 1.45cqw) 0;
+  background: linear-gradient(115deg, #152127, #9eb6ad 20%, #293d40 36%, #0c171a 60%, #577475);
+  box-shadow: inset 0 2px 3px #fff9;
+  /* Keep the metallic rim and cut the opening out of its paint layer. */
+  mask:
+    linear-gradient(black 0 0) content-box,
+    linear-gradient(black 0 0);
+  mask-composite: exclude;
 }
 .slideshow {
   position: absolute;
@@ -220,13 +217,10 @@
     font-size: 11px;
   }
   .gate {
-    display: grid;
-    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     width: 148px;
     height: 205px;
     top: 161px;
     transform: translateX(-50%);
-    padding: 10px 10px 0;
     transform-origin: 0 50%;
   }
   .portal-nav {
