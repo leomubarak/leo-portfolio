@@ -36,37 +36,61 @@ export function ProjectDetail() {
 
         <header className="mt-8 max-w-3xl">
           <p className="eyebrow">{project.category}</p>
-          <h1 className="mt-4 text-display-lg font-semibold text-balance text-content">{project.name}</h1>
+          <h1 className="mt-4 text-display-lg font-semibold text-balance text-content">
+            {project.name}
+          </h1>
           <p className="mt-5 text-lg leading-relaxed text-content-muted">{project.summary}</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             {project.links.demo && (
-              <Button href={project.links.demo}><ExternalLink aria-hidden="true" />Live demo</Button>
+              <Button href={project.links.demo}>
+                <ExternalLink aria-hidden="true" />
+                Live demo
+              </Button>
             )}
             {project.links.github && (
-              <Button href={project.links.github} variant="secondary"><Github aria-hidden="true" />View code</Button>
+              <Button href={project.links.github} variant="secondary">
+                <Github aria-hidden="true" />
+                View code
+              </Button>
             )}
             {!project.links.demo && !project.links.github && (
-              <p className="font-mono text-xs text-content-subtle">Links will appear here once available.</p>
+              <p className="font-mono text-xs text-content-subtle">
+                Links will appear here once available.
+              </p>
             )}
           </div>
         </header>
 
-        <img src={project.cover} alt={project.coverAlt} loading="lazy" decoding="async" className="mt-12 aspect-16/10 w-full rounded-panel border border-line object-cover" />
+        <img
+          src={project.cover}
+          alt={project.coverAlt}
+          loading="lazy"
+          decoding="async"
+          className="mt-12 aspect-16/10 w-full rounded-panel border border-line object-cover"
+        />
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_18rem] lg:gap-16">
           <div className="min-w-0 space-y-12">
             <Prose title="Overview" body={caseStudy.overview} />
             <Prose title="The problem" body={caseStudy.problem} />
             <Prose title="The solution" body={caseStudy.solution} />
-            <Prose title="My role" body={caseStudy.role} />
+            {caseStudy.role && <Prose title="My role" body={caseStudy.role} />}
 
             <Reveal>
               <section aria-labelledby="features-title">
-                <h2 id="features-title" className="text-display-sm font-semibold text-content">Features</h2>
+                <h2 id="features-title" className="text-display-sm font-semibold text-content">
+                  Features
+                </h2>
                 <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
                   {project.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-3 rounded-xl border border-line bg-surface-raised px-4 py-3 text-sm text-content-muted">
-                      <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                    <li
+                      key={feature}
+                      className="flex items-start gap-3 rounded-xl border border-line bg-surface-raised px-4 py-3 text-sm text-content-muted"
+                    >
+                      <span
+                        className="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent"
+                        aria-hidden="true"
+                      />
                       {feature}
                     </li>
                   ))}
@@ -83,21 +107,32 @@ export function ProjectDetail() {
             <Card padding="md">
               <p className="eyebrow">Built with</p>
               <ul className="mt-4 flex flex-wrap gap-2">
-                {project.technologies.map((tech) => (<li key={tech}><Tag>{tech}</Tag></li>))}
+                {project.technologies.map((tech) => (
+                  <li key={tech}>
+                    <Tag>{tech}</Tag>
+                  </li>
+                ))}
               </ul>
               <p className="eyebrow mt-8">Category</p>
               <p className="mt-3 text-sm text-content-muted">{project.category}</p>
               {project.status && (
                 <>
                   <p className="eyebrow mt-8">Status</p>
-                  <p className="mt-3"><Tag tone="accent" dot>{project.status}</Tag></p>
+                  <p className="mt-3">
+                    <Tag tone="accent" dot>
+                      {project.status}
+                    </Tag>
+                  </p>
                 </>
               )}
             </Card>
           </aside>
         </div>
 
-        <nav aria-label="Other projects" className="mt-20 grid gap-4 border-t border-line pt-10 sm:grid-cols-2">
+        <nav
+          aria-label="Other projects"
+          className="mt-20 grid gap-4 border-t border-line pt-10 sm:grid-cols-2"
+        >
           {previous ? <AdjacentLink project={previous} direction="previous" /> : <span />}
           {next && <AdjacentLink project={next} direction="next" />}
         </nav>
@@ -118,6 +153,7 @@ function Prose({ title, body }: { title: string; body: string }) {
 }
 
 function ListSection({ title, items }: { title: string; items: string[] }) {
+  if (!items.length) return null;
   return (
     <Reveal>
       <section aria-label={title}>
@@ -125,7 +161,10 @@ function ListSection({ title, items }: { title: string; items: string[] }) {
         <ul className="mt-5 space-y-3">
           {items.map((item) => (
             <li key={item} className="flex gap-3 leading-relaxed text-content-muted">
-              <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+              <span
+                className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent"
+                aria-hidden="true"
+              />
               {item}
             </li>
           ))}
@@ -135,13 +174,24 @@ function ListSection({ title, items }: { title: string; items: string[] }) {
   );
 }
 
-function AdjacentLink({ project, direction }: { project: Project; direction: 'previous' | 'next' }) {
+function AdjacentLink({
+  project,
+  direction,
+}: {
+  project: Project;
+  direction: 'previous' | 'next';
+}) {
   const isNext = direction === 'next';
   return (
     <Card interactive padding="md" className={isNext ? 'text-right sm:col-start-2' : undefined}>
-      <p className="font-mono text-[11px] tracking-wide text-content-subtle uppercase">{isNext ? 'Next project' : 'Previous project'}</p>
+      <p className="font-mono text-[11px] tracking-wide text-content-subtle uppercase">
+        {isNext ? 'Next project' : 'Previous project'}
+      </p>
       <p className="mt-2 font-display text-lg font-semibold text-content">
-        <Link to={`/projects/${project.slug}`} className="inline-flex items-center gap-2 after:absolute after:inset-0 after:content-['']">
+        <Link
+          to={`/projects/${project.slug}`}
+          className="inline-flex items-center gap-2 after:absolute after:inset-0 after:content-['']"
+        >
           {!isNext && <ArrowLeft size={16} aria-hidden="true" />}
           {project.name}
           {isNext && <ArrowRight size={16} aria-hidden="true" />}

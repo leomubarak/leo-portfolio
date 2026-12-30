@@ -21,6 +21,7 @@ export function useContactForm() {
   const [touched, setTouched] = useState<Partial<Record<keyof ContactFormValues, boolean>>>({});
   const [status, setStatus] = useState<SubmitStatus>('idle');
   const [statusMessage, setStatusMessage] = useState('');
+  const pending = useRef(false);
   const honeypot = useRef('');
 
   const setValue = useCallback(
@@ -54,6 +55,7 @@ export function useContactForm() {
   }, []);
 
   const submit = useCallback(async (): Promise<keyof ContactFormValues | null> => {
+    if (pending.current) return null;
     const nextErrors = validateForm(values);
 
     setErrors(nextErrors);
@@ -74,17 +76,18 @@ export function useContactForm() {
 
     // Honeypot spam protection
     if (honeypot.current.trim().length > 0) {
-      setStatus('success');
-      setStatusMessage('Thanks, your message has been sent.');
-      setValues(EMPTY_VALUES);
+      setStatus('error');
+      setStatusMessage('Please reload the page or email me directly.');
       return null;
     }
 
+    pending.current = true;
     setStatus('submitting');
     setStatusMessage('');
 
     try {
       const response = await fetch(ENDPOINT, {
+        signal: AbortSignal.timeout(15000),
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -95,7 +98,8 @@ export function useContactForm() {
 
       const result = await response.json().catch(() => null);
 
-      if (!response.ok) {
+      if (response.status === 504) throw new DOMException('Timed out', 'TimeoutError');
+      if (!response.ok || result?.success !== true) {
         throw new Error(result?.error || `Request failed with status ${response.status}`);
       }
 
@@ -105,14 +109,15 @@ export function useContactForm() {
       setValues(EMPTY_VALUES);
       setTouched({});
     } catch (error) {
-      console.error('Contact form error:', error);
-
       setStatus('error');
       setStatusMessage(
-        'Something went wrong sending that. Please try again, or email leomubarak11@gmail.com directly.',
+        error instanceof DOMException && error.name === 'TimeoutError'
+          ? 'Sending timed out. Delivery is unconfirmed. You can email leomubarak11@gmail.com directly.'
+          : 'Unable to confirm sending. Please retry or email leomubarak11@gmail.com directly.',
       );
+    } finally {
+      pending.current = false;
     }
-
     return null;
   }, [values]);
 

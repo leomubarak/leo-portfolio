@@ -40,6 +40,90 @@ export const projectCategories: { id: ProjectCategoryId | 'all'; label: string }
 
 export const projects: Project[] = [
   {
+    slug: 'usted-lost-and-found',
+    name: 'Lost and Found System',
+    category: 'Campus services',
+    categoryIds: ['web'],
+    summary:
+      'Students and staff can report missing property, compare possible matches and submit evidence privately.',
+    technologies: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'SQLAlchemy'],
+    features: ['Lost and found reports', 'Private claims', 'Custody log'],
+    cover: '/projects/lost.jpg',
+    coverAlt: 'USTED Lost and Found sign-in page',
+    screenshots: [{ src: '/projects/lost.jpg', alt: 'USTED Lost and Found sign-in page' }],
+    links: {
+      github: 'https://github.com/leomubarak/usted-lost-and-found',
+      demo: 'https://usted-lost-and-found.vercel.app/login',
+    },
+    caseStudy: {
+      overview:
+        'Students and staff can report missing property, compare possible matches and submit evidence privately.',
+      problem: 'A found item needs to reach its owner without exposing private proof of ownership.',
+      solution:
+        'Staff review claims and record handovers. Management can track outcomes without seeing claim evidence.',
+      role: '',
+      challenges: [],
+      learned: [],
+      futureImprovements: [],
+    },
+  },
+  {
+    slug: 'infotess-feedback',
+    name: 'INFOTESS Feedback System',
+    category: 'Department feedback',
+    categoryIds: ['web'],
+    summary:
+      'Students can share suggestions anonymously. Department administrators can filter responses, analyse trends and export feedback.',
+    technologies: ['React', 'TypeScript', 'PostgreSQL', 'Recharts', 'Tailwind CSS'],
+    features: ['Anonymous submissions', 'Feedback filters', 'Charts and exports'],
+    cover: '/projects/feedback.jpg',
+    coverAlt: 'Anonymous department feedback form',
+    screenshots: [{ src: '/projects/feedback.jpg', alt: 'Anonymous department feedback form' }],
+    links: {
+      github: 'https://github.com/leomubarak/infotess-feedback',
+      demo: 'https://infotess-feedback-system.vercel.app/',
+    },
+    caseStudy: {
+      overview:
+        'Students can share suggestions anonymously. Department administrators can filter responses, analyse trends and export feedback.',
+      problem: 'The department needs context for feedback while protecting student anonymity.',
+      solution:
+        'The form asks for academic details instead of names or index numbers. Administrators can review submissions by class and feedback type.',
+      role: '',
+      challenges: [],
+      learned: [],
+      futureImprovements: [],
+    },
+  },
+  {
+    slug: 'class-finder',
+    name: 'Class Finder',
+    category: 'Class allocation',
+    categoryIds: ['web'],
+    summary:
+      'Students enter an index number to find their assigned class and its WhatsApp group in one step.',
+    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
+    features: ['Index number lookup', 'Class range matching', 'WhatsApp group links'],
+    cover: '/projects/classes.jpg',
+    coverAlt: 'INFOTESS index number lookup',
+    screenshots: [{ src: '/projects/classes.jpg', alt: 'INFOTESS index number lookup' }],
+    links: {
+      github: 'https://github.com/leomubarak/class-finder',
+      demo: 'https://infotess-class-finder.vercel.app/',
+    },
+    caseStudy: {
+      overview:
+        'Students enter an index number to find their assigned class and its WhatsApp group in one step.',
+      problem: 'Looking through class lists and tracking down the right group invite takes time.',
+      solution:
+        'The browser checks the index number against configured ranges and displays the matching class and group link without a database.',
+      role: '',
+      challenges: [],
+      learned: [],
+      futureImprovements: [],
+    },
+  },
+  {
     slug: 'campus-stay',
     name: 'CampusStay',
     category: 'Student accommodation · web platform',
@@ -62,7 +146,10 @@ export const projects: Project[] = [
         alt: 'CampusStay homepage showing the hero section, search filters, and listing counts',
       },
     ],
-    links: { github: '', demo: 'https://campusstay-red.vercel.app/' },
+    links: {
+      github: 'https://github.com/leomubarak/campusstay',
+      demo: 'https://campusstay-red.vercel.app/',
+    },
     featured: true,
     caseStudy: {
       overview:
@@ -106,7 +193,10 @@ export const projects: Project[] = [
         alt: "Chichi's Kitchen homepage showing the hero section and featured dishes",
       },
     ],
-    links: { github: '', demo: 'https://chichis-kitchen-8ncw.vercel.app/' },
+    links: {
+      github: 'https://github.com/leomubarak/chichis-kitchen',
+      demo: 'https://chichis-kitchen-8ncw.vercel.app/',
+    },
     caseStudy: {
       overview:
         "Chichi's Kitchen is a web project built around presenting a menu clearly and giving visitors a simple, pleasant way to browse it online.",
@@ -153,7 +243,7 @@ export const projects: Project[] = [
     ],
     links: {
       github: 'https://github.com/leomubarak/leo-portfolio',
-      demo: 'https://leo-portfolio-ruddy.vercel.app/',
+      demo: window.location.origin,
     },
     status: 'Live',
     caseStudy: {
