@@ -6,7 +6,7 @@ Information Technology Education student at USTED-Kumasi.
 **Learn. Build. Create.**
 
 > This is a refocused version of the original portfolio: renamed, repositioned around web
-> development, trimmed to three real projects, and with the teaching/catch-up-classes content
+> development, featuring four projects, and with the teaching/catch-up-classes content
 > removed. See "What changed" below for the full list.
 
 ---
@@ -65,10 +65,8 @@ Statistics (`stats.ts`) are counted automatically from the other files — never
 - **Academic level**: Level 300 → Level 400, everywhere (`education.ts`, `journey.ts`, the hero's
   floating card).
 
-- **Projects**: trimmed to exactly three — CampusStay, Chichi's Kitchen, and this portfolio itself.
-  The other four projects from the previous version are gone, along with their case studies. No
-  GitHub or demo links were invented: CampusStay's demo and this portfolio's GitHub/demo links are
-  real; Chichi's Kitchen has neither yet, so no link buttons render for it.
+- The **Projects** grid shows USTED Lost and Found System, My Portfolio, Chichis Kitchen and
+  CampusStay. Each card links to its case study, live demo and GitHub repository.
 
 - **Removed entirely**: Teaching section ("Technology is better when it is shared"), catch-up
   classes, the Notes/Tutorials/Resources content hub, the `/blog` page, and the Services section
