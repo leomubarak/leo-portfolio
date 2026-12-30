@@ -30,6 +30,7 @@
 .scene {
   height: 100%;
   min-height: max(480px, 56cqw);
+  background-image: var(--desktop-preview);
   background-size: cover;
   background-position: center;
   position: relative;
@@ -43,8 +44,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, #020b12df, transparent 48%, #020b12eb),
-    linear-gradient(transparent 60%, #020911c9);
+    linear-gradient(90deg, #031416de, #031416ad 31%, #03141630 50%, #031416bf 69%, #031416e0),
+    linear-gradient(#03141622, transparent 60%, #031416dd);
 }
 .scene-title,
 .scene-info {
@@ -186,13 +187,19 @@
   .scene {
     display: block;
     padding: 32px 7% 85px;
-    background-size: auto 490px;
+    background-image: var(--mobile-preview);
     background-position: center top;
     background-repeat: no-repeat;
     background-color: #071419;
   }
   .scene:before {
-    background: linear-gradient(#02121acc, transparent 32%, #071419 450px);
+    background: linear-gradient(
+      #031416e0,
+      #031416ae 160px,
+      #03141655 270px,
+      #031416d9 390px,
+      #031416eb
+    );
   }
   .scene-title,
   .scene-info {

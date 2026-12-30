@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Github } from 'lucide-react';
 import type { Project } from '@/data/projects';
@@ -14,7 +15,12 @@ export function ProjectCard({
   return (
     <article
       className="scene"
-      style={{ backgroundImage: 'url(/projects/valley-' + index + '.webp)' }}
+      style={
+        {
+          '--desktop-preview': 'url(' + p.cover + ')',
+          '--mobile-preview': 'url(/projects/portal/' + p.slug + '.jpg)',
+        } as CSSProperties
+      }
     >
       <div className="scene-title">
         <p>{p.category.split(' ·')[0]}</p>
