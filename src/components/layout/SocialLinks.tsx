@@ -27,7 +27,7 @@ export function SocialLinks({ className, size = 'md', withLabels = false }: Soci
             rel="noopener noreferrer"
             aria-label={`${link.label} (opens in a new tab)`}
             className={cn(
-              'inline-flex items-center gap-2 rounded-full border border-line',
+              'group/social relative inline-flex items-center gap-2 rounded-full border border-line',
               'bg-surface-raised text-content-muted transition-colors duration-200',
               'hover:border-line-strong hover:text-content',
               withLabels ? 'px-3 py-2 text-sm' : 'justify-center',
@@ -35,7 +35,16 @@ export function SocialLinks({ className, size = 'md', withLabels = false }: Soci
             )}
           >
             <SocialIcon platform={link.platform} size={size === 'sm' ? 16 : 18} />
-            {withLabels && <span>{link.label}</span>}
+            {withLabels ? (
+              <span>{link.label}</span>
+            ) : (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none invisible absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 rounded-lg border border-line-strong bg-surface-raised px-2.5 py-1 text-xs font-medium whitespace-nowrap text-content shadow-raised group-hover/social:visible group-focus-visible/social:visible"
+              >
+                {link.label}
+              </span>
+            )}
           </a>
         </li>
       ))}
