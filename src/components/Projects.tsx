@@ -1,106 +1,88 @@
-import { useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { useState, useRef } from 'react';
+import { ArrowLeft, ArrowRight, ChevronUp } from 'lucide-react';
 import { Section, SectionHeading } from '@/components/ui';
-import { ProjectCard } from '@/components/ProjectCard';
+import { ProjectCard } from './ProjectCard';
 import { projects } from '@/data/projects';
+import './portal.css';
 
 export function Projects() {
   const [active, setActive] = useState(0);
-  const touch = useRef<{ clientX: number; clientY: number } | null>(null);
   const count = projects.length;
-  const move = (step: number) => setActive((i) => (i + step + count) % count);
-  const control =
-    'grid size-11 place-items-center rounded-full border border-line-strong text-content transition-colors hover:bg-accent-soft hover:text-accent';
+  const touch = useRef<React.Touch | null>(null);
+  const move = (n: number) => setActive((i) => (i + n + count) % count);
+  const next = (active + 1) % count;
   return (
     <Section id="projects">
-      <SectionHeading
-        id="projects"
-        eyebrow="Projects"
-        title="Things I have built"
-        description="Explore the projects and open a case study to see how each one works."
-      />
+      <SectionHeading id="projects" eyebrow="Projects" title="Things I have built" />
       <div
         role="region"
-        aria-roledescription="carousel"
         aria-label="Projects"
+        aria-roledescription="carousel"
         tabIndex={0}
-        className="mt-8 rounded-card"
+        className="portal isolate grid rounded-card"
         onKeyDown={(e) => {
-          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
           e.preventDefault();
           if ((e.target as HTMLElement).closest('a'))
             e.currentTarget.focus({ preventScroll: true });
           move(e.key === 'ArrowLeft' ? -1 : 1);
         }}
+        onTouchStart={(e) => {
+          touch.current = e.touches.length === 1 ? e.touches[0] : null;
+        }}
+        onTouchEnd={(e) => {
+          const start = touch.current;
+          touch.current = null;
+          if (!start) return;
+          const end = e.changedTouches[0],
+            dx = end.clientX - start.clientX;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(end.clientY - start.clientY) * 1.4)
+            move(dx < 0 ? 1 : -1);
+        }}
       >
-        <div className="mb-4 flex items-center gap-3">
-          <button
-            type="button"
-            className={control}
-            aria-label="Previous project"
-            onClick={() => move(-1)}
+        <span className="sr-only" aria-live="polite">
+          {projects[active].name}, {active + 1} of {count}
+        </span>
+        {projects.map((project, index) => (
+          <div
+            key={project.slug}
+            className="frame"
+            inert={index !== active}
+            aria-hidden={index !== active}
           >
-            <ArrowLeft size={18} />
-          </button>
-          <span className="font-mono text-sm text-content" aria-live="polite" aria-atomic="true">
-            <span className="sr-only">{projects[active].name} </span>0{active + 1} / 0{count}
-          </span>
-          <div className="mx-2 flex flex-1 gap-1" aria-hidden="true">
+            <ProjectCard project={project} index={index} count={count} />
+          </div>
+        ))}
+        <button
+          className="gate"
+          aria-label={'Enter portal to ' + projects[next].name}
+          onClick={() => move(1)}
+        >
+          <span key={next} style={{ backgroundImage: 'url(/projects/valley-' + next + '.webp)' }} />
+          <ChevronUp />
+        </button>
+        <div className="portal-nav">
+          <div className="flex">
             {projects.map((p, i) => (
-              <span
+              <button
                 key={p.slug}
-                className={
-                  'h-1 flex-1 rounded-full ' + (active === i ? 'bg-accent' : 'bg-line-strong')
-                }
-              />
+                aria-label={'Show ' + p.name}
+                aria-pressed={i === active}
+                onClick={() => setActive(i)}
+              >
+                <span />
+              </button>
             ))}
           </div>
-          <button
-            type="button"
-            className={control}
-            aria-label="Next project"
-            onClick={() => move(1)}
-          >
-            <ArrowRight size={18} />
-          </button>
-        </div>
-        <div
-          className="isolate grid touch-pan-y touch-pinch-zoom pt-8"
-          onTouchStart={(e) => {
-            touch.current = e.touches.length === 1 ? e.touches[0] : null;
-          }}
-          onTouchEnd={(e) => {
-            const start = touch.current;
-            touch.current = null;
-            if (!start) return;
-            const end = e.changedTouches[0],
-              dx = end.clientX - start.clientX;
-            if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(end.clientY - start.clientY) * 1.4)
-              move(dx < 0 ? 1 : -1);
-          }}
-        >
-          {projects.map((p, i) => {
-            const depth = (i - active + count) % count;
-            const layer = Math.min(depth, 3);
-            const outgoing = depth === count - 1;
-            return (
-              <div
-                key={p.slug}
-                inert={depth !== 0}
-                aria-hidden={depth !== 0}
-                className="col-start-1 row-start-1 origin-top transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none"
-                style={{
-                  zIndex: count - depth,
-                  opacity: depth > 2 ? 0 : 1 - depth * 0.19,
-                  transform: outgoing
-                    ? 'translate(-6%, 6%) rotate(-3deg) scale(.91)'
-                    : `translateY(${-14 * layer}px) scale(${1 - 0.055 * layer})`,
-                }}
-              >
-                <ProjectCard project={p} />
-              </div>
-            );
-          })}
+          <span>Click the gate to switch projects</span>
+          <div className="flex gap-2">
+            <button aria-label="Previous project" onClick={() => move(-1)}>
+              <ArrowLeft size={18} />
+            </button>
+            <button aria-label="Next project" onClick={() => move(1)}>
+              <ArrowRight size={18} />
+            </button>
+          </div>
         </div>
       </div>
     </Section>
