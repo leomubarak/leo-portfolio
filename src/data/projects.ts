@@ -74,6 +74,49 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'chichis-kitchen',
+    name: 'Chichis Kitchen',
+    category: 'Food · web project',
+    categoryIds: ['web'],
+    summary:
+      'A food-focused web project built around menu presentation and a simple, clean digital experience for customers.',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    features: ['Menu presentation', 'Responsive layout', 'Clean, simple customer experience'],
+    cover: '/projects/chichis-kitchen.png',
+    coverAlt: "Chichi's Kitchen homepage, hero section with featured dishes",
+    screenshots: [
+      {
+        src: '/projects/chichis-kitchen.png',
+        alt: "Chichi's Kitchen homepage showing the hero section and featured dishes",
+      },
+    ],
+    links: {
+      github: 'https://github.com/leomubarak/chichis-kitchen',
+      demo: 'https://chichis-kitchen-8ncw.vercel.app/',
+    },
+    caseStudy: {
+      overview:
+        "Chichi's Kitchen is a web project built around presenting a menu clearly and giving visitors a simple, pleasant way to browse it online.",
+      problem:
+        'A menu handed out on paper or shared as a photo is hard to browse and does not scale, it is the same experience whether someone is on a laptop or a phone, and updates mean reprinting.',
+      solution:
+        'A responsive web page that presents the menu clearly with a straightforward, uncluttered layout, so browsing food options feels easy on any device.',
+      role: 'I designed and built the site.',
+      challenges: [
+        'Keeping the menu layout clean and readable at every screen size.',
+        'Presenting food items in a way that feels inviting rather than like a plain list.',
+      ],
+      learned: [
+        'How much a small amount of thoughtful spacing and typography changes how trustworthy a site feels.',
+        'Building layouts that hold up from a small phone screen to a wide desktop window.',
+      ],
+      futureImprovements: [
+        'Online ordering.',
+        'A way for the owner to update the menu without editing code.',
+      ],
+    },
+  },
+  {
     slug: 'portfolio',
     name: 'My Portfolio',
     category: 'Personal website',
@@ -122,49 +165,6 @@ export const projects: Project[] = [
         'Real screenshots for each project as they become available.',
         'A connected contact form endpoint.',
         'More projects as they are built.',
-      ],
-    },
-  },
-  {
-    slug: 'chichis-kitchen',
-    name: 'Chichis Kitchen',
-    category: 'Food · web project',
-    categoryIds: ['web'],
-    summary:
-      'A food-focused web project built around menu presentation and a simple, clean digital experience for customers.',
-    technologies: ['HTML', 'CSS', 'JavaScript'],
-    features: ['Menu presentation', 'Responsive layout', 'Clean, simple customer experience'],
-    cover: '/projects/chichis-kitchen.png',
-    coverAlt: "Chichi's Kitchen homepage, hero section with featured dishes",
-    screenshots: [
-      {
-        src: '/projects/chichis-kitchen.png',
-        alt: "Chichi's Kitchen homepage showing the hero section and featured dishes",
-      },
-    ],
-    links: {
-      github: 'https://github.com/leomubarak/chichis-kitchen',
-      demo: 'https://chichis-kitchen-8ncw.vercel.app/',
-    },
-    caseStudy: {
-      overview:
-        "Chichi's Kitchen is a web project built around presenting a menu clearly and giving visitors a simple, pleasant way to browse it online.",
-      problem:
-        'A menu handed out on paper or shared as a photo is hard to browse and does not scale, it is the same experience whether someone is on a laptop or a phone, and updates mean reprinting.',
-      solution:
-        'A responsive web page that presents the menu clearly with a straightforward, uncluttered layout, so browsing food options feels easy on any device.',
-      role: 'I designed and built the site.',
-      challenges: [
-        'Keeping the menu layout clean and readable at every screen size.',
-        'Presenting food items in a way that feels inviting rather than like a plain list.',
-      ],
-      learned: [
-        'How much a small amount of thoughtful spacing and typography changes how trustworthy a site feels.',
-        'Building layouts that hold up from a small phone screen to a wide desktop window.',
-      ],
-      futureImprovements: [
-        'Online ordering.',
-        'A way for the owner to update the menu without editing code.',
       ],
     },
   },

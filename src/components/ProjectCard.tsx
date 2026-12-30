@@ -33,7 +33,7 @@ export function ProjectCard({ project, maxTechnologies = 4 }: { project: Project
         </h3>
         <p className="mt-3 text-sm leading-relaxed text-content-muted">{project.summary}</p>
 
-        <ul className="mt-5 flex flex-wrap gap-2">
+        <ul className="mt-5 mb-auto flex flex-wrap gap-2">
           {shown.map((tech) => (<li key={tech}><Tag>{tech}</Tag></li>))}
           {hidden > 0 && <li><Tag tone="outline">+{hidden}</Tag></li>}
         </ul>
